@@ -1,32 +1,11 @@
-from datetime import datetime
-
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 from api.schemas.barista import BaristaRead
 from api.schemas.customer import CustomerRead
-from api.schemas.menu import MenuRead
+from api.schemas.order_base import OrderItemCreate, OrderItemRead, OrderSummary
 
-
-class OrderItemRead(BaseModel):
-    """contains Link — 주문 안의 메뉴 한 줄."""
-    model_config = ConfigDict(from_attributes=True)
-
-    menu_id: int
-    quantity: int
-    menu: MenuRead
-
-
-class OrderSummary(BaseModel):
-    """Order 목록용 간략 스키마 (linked objects 미포함)."""
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    status: str
-    total_price: float
-    priority_score: float | None
-    created_at: datetime
-    customer_id: int
-    barista_id: int | None
+# re-export — routes는 api.schemas.order 에서 일괄 import 가능
+__all__ = ["OrderItemRead", "OrderSummary", "OrderItemCreate", "OrderRead", "OrderCreate"]
 
 
 class OrderRead(OrderSummary):
@@ -34,11 +13,6 @@ class OrderRead(OrderSummary):
     customer: CustomerRead
     barista: BaristaRead | None
     menu_links: list[OrderItemRead] = []
-
-
-class OrderItemCreate(BaseModel):
-    menu_id: int
-    quantity: int = 1
 
 
 class OrderCreate(BaseModel):
