@@ -20,11 +20,11 @@
 - **Object Type** : 비즈니스 엔티티의 타입 정의 (Menu, Customer, Barista, Order)
 - **Link Type** : 두 Object Type 사이의 관계 + 각 타입의 역할(Role) 정의
 
-| Link Type     | Object Type A (Role)  | Object Type B (Role)   | 설명                     |
-| ------------- | --------------------- | ---------------------- | ------------------------ |
-| `places`      | Customer (Orderer)    | Order (PlacedOrder)    | 고객이 주문을 생성       |
-| `contains`    | Order (Container)     | Menu (Item)            | 주문에 메뉴가 포함       |
-| `assigned_to` | Order (Assignment)    | Barista (Assignee)     | 주문이 바리스타에게 배정 |
+| Link Type     | Object Type A (Role) | Object Type B (Role) | 설명                     |
+| ------------- | -------------------- | -------------------- | ------------------------ |
+| `places`      | Customer (Orderer)   | Order (PlacedOrder)  | 고객이 주문을 생성       |
+| `contains`    | Order (Container)    | Menu (Item)          | 주문에 메뉴가 포함       |
+| `assigned_to` | Order (Assignment)   | Barista (Assignee)   | 주문이 바리스타에게 배정 |
 
 ### Kinetic Layer — "비즈니스가 어떻게 움직이는가"
 
@@ -36,14 +36,14 @@
 
 ## 기술 스택
 
-| 역할        | 선택                                          |
-| ----------- | --------------------------------------------- |
-| API 서버    | FastAPI 0.115 (Python 3.11+)                  |
-| DB          | PostgreSQL 16 (Docker)                        |
-| ORM         | SQLAlchemy 2.0 (async)                        |
-| LLM         | OpenAI / Anthropic (환경변수로 전환)          |
-| UI          | Streamlit                                     |
-| 패키지 관리 | uv                                            |
+| 역할        | 선택                                 |
+| ----------- | ------------------------------------ |
+| API 서버    | FastAPI 0.115 (Python 3.11+)         |
+| DB          | PostgreSQL 16 (Docker)               |
+| ORM         | SQLAlchemy 2.0 (async)               |
+| LLM         | OpenAI / Anthropic (환경변수로 전환) |
+| UI          | Streamlit                            |
+| 패키지 관리 | uv                                   |
 
 ---
 
@@ -118,7 +118,7 @@ ontology-mvp/
 
 - [x] 1단계: 환경 세팅 + DB 스키마 + seed 데이터
 - [x] 2단계: Object CRUD API
-- [ ] 3단계: Function 구현 (순수 로직)
+- [x] 3단계: Function 구현 (순수 로직)
 - [ ] 4단계: Action 구현 + Function-backed Action
 - [ ] 5단계: LLM 추상화 레이어 + OAG Tool calling
 - [ ] 6단계: Streamlit UI
