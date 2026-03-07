@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from api.routes import objects
+from api.routes import functions, objects
 from db.session import engine
 from ontology.models import Base
 
@@ -23,6 +23,7 @@ app = FastAPI(
 )
 
 app.include_router(objects.router)
+app.include_router(functions.router)
 
 
 @app.get("/health")
