@@ -119,9 +119,9 @@ ontology-mvp/
 - [x] 1단계: 환경 세팅 + DB 스키마 + seed 데이터
 - [x] 2단계: Object CRUD API
 - [x] 3단계: Function 구현 (순수 로직)
-- [ ] 4단계: Action 구현 + Function-backed Action
-- [ ] 5단계: LLM 추상화 레이어 + OAG Tool calling
-- [ ] 6단계: Streamlit UI
+- [x] 4단계: Action 구현 + Function-backed Action
+- [x] 5단계: LLM 추상화 레이어 + OAG Tool calling
+- [x] 6단계: Streamlit UI
 
 ---
 
